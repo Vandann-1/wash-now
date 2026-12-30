@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --color-lime: #b6e66c;
+  --color-lime-deep: #a3d655;
+  --color-cream: #f3f5f0;
+  --color-sage: #e9eee7;
+  --color-forest: #17251e;
+  --color-moss: #52645a;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", "Figtree Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-forest font-sans text-[17px] leading-relaxed antialiased; }
+  h1, h2, h3 { @apply font-display font-bold text-balance; letter-spacing: -0.015em; }
+  h1 { @apply text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-7xl; }
+  h2 { @apply text-3xl leading-tight sm:text-[2.6rem]; }
+  h3 { @apply text-xl leading-snug sm:text-2xl; }
+  :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-lime); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+  .section { @apply py-16 sm:py-24; }
+  .lead { @apply text-lg text-moss sm:text-xl max-w-2xl; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-3 text-base font-semibold transition-colors cursor-pointer; }
+  .btn-primary { @apply bg-lime text-forest hover:bg-lime-deep; }
+  .btn-dark { @apply bg-forest text-white hover:bg-[#263a30]; }
+  .btn-line { @apply border-2 border-forest text-forest hover:bg-forest hover:text-white; }
+  .panel { @apply rounded-3xl bg-white p-6 sm:p-8; }
+  .field { @apply mt-1.5 block min-h-12 w-full rounded-xl border border-[#8a998f] bg-white px-4 py-3 text-base text-forest; }
+  .field[aria-invalid="true"] { @apply border-2 border-[#a3261b]; }
+  .error { @apply mt-1 text-sm font-medium text-[#a3261b]; }
+  .link { @apply font-semibold underline decoration-lime decoration-[3px] underline-offset-4 hover:decoration-forest; }
+}
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
